@@ -1,0 +1,254 @@
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Geist', sans-serif;
+  background: #f7f7f5;
+  color: #1a1a1a;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+
+  /* Glass card */
+  .glass {
+    @apply bg-white/70 backdrop-blur-xl border border-white/90 rounded-2xl shadow-sm;
+  }
+
+  /* Page wrapper */
+  .page-wrap {
+    @apply max-w-4xl mx-auto px-6 py-8;
+  }
+
+  .page-wrap-sm {
+    @apply max-w-xl mx-auto px-6 py-8;
+  }
+
+  /* Typography */
+  .page-title {
+    @apply text-2xl font-semibold tracking-tight text-notion-dark;
+  }
+
+  .page-sub {
+    @apply text-sm text-notion-muted mt-0.5;
+  }
+
+  .section-label {
+    @apply text-xs font-medium text-notion-muted uppercase tracking-widest mb-3;
+  }
+
+  /* Form elements */
+  .form-label {
+    @apply block text-xs font-medium text-notion-muted uppercase tracking-wider mb-1.5;
+  }
+
+  .form-input {
+    @apply w-full px-3 py-2.5 bg-white/80 border border-notion-border rounded-lg
+           text-sm text-notion-dark placeholder-notion-muted/60
+           outline-none focus:border-notion-muted/50 focus:ring-2 focus:ring-black/5
+           transition-all duration-150 mb-3;
+  }
+
+  .form-select {
+    @apply w-full px-3 py-2.5 bg-white/80 border border-notion-border rounded-lg
+           text-sm text-notion-dark outline-none cursor-pointer mb-3
+           focus:border-notion-muted/50 focus:ring-2 focus:ring-black/5
+           transition-all duration-150;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply px-4 py-2.5 bg-notion-dark text-white text-sm font-medium rounded-lg
+           hover:bg-black/80 active:scale-95 transition-all duration-150
+           disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply px-4 py-2.5 bg-transparent text-notion-dark text-sm font-medium rounded-lg
+           border border-notion-border hover:bg-notion-hover active:scale-95
+           transition-all duration-150 disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+
+  .btn-full {
+    @apply w-full;
+  }
+
+  /* 3D button */
+  .btn-3d {
+    --button_radius: 0.6em;
+    --button_color: #f0f0f0;
+    --button_outline_color: #1a1a1a;
+    font-size: 14px;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+    border-radius: var(--button_radius);
+    background: var(--button_outline_color);
+    padding: 0;
+    font-family: 'Geist', sans-serif;
+    transition: opacity 0.15s;
+  }
+
+  .btn-3d .button_top {
+    display: block;
+    box-sizing: border-box;
+    border: 1.5px solid var(--button_outline_color);
+    border-radius: var(--button_radius);
+    padding: 0.5em 1.2em;
+    background: var(--button_color);
+    color: var(--button_outline_color);
+    transform: translateY(-0.18em);
+    transition: transform 0.1s ease;
+  }
+
+  .btn-3d:hover .button_top { transform: translateY(-0.3em); }
+  .btn-3d:active .button_top { transform: translateY(0); }
+
+  .btn-3d-dark {
+    --button_radius: 0.6em;
+    font-size: 14px;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+    border-radius: var(--button_radius);
+    background: #444;
+    padding: 0;
+    font-family: 'Geist', sans-serif;
+  }
+
+  .btn-3d-dark .button_top {
+    display: block;
+    box-sizing: border-box;
+    border: 1.5px solid #444;
+    border-radius: var(--button_radius);
+    padding: 0.5em 1.2em;
+    background: #1a1a1a;
+    color: #ffffff;
+    transform: translateY(-0.18em);
+    transition: transform 0.1s ease;
+  }
+
+  .btn-3d-dark:hover .button_top { transform: translateY(-0.3em); }
+  .btn-3d-dark:active .button_top { transform: translateY(0); }
+
+  /* Metric card */
+  .metric-card {
+    @apply bg-white/80 backdrop-blur-sm border border-white/90 rounded-xl p-4
+           shadow-sm;
+  }
+
+  .metric-label {
+    @apply text-xs text-notion-muted uppercase tracking-wider mb-2 font-medium;
+  }
+
+  .metric-val {
+    @apply text-3xl font-semibold tracking-tight text-notion-dark;
+  }
+
+  /* Tab bar */
+  .tab-bar {
+    @apply flex gap-1 bg-notion-hover rounded-lg p-1 mb-6;
+  }
+
+  .tab {
+    @apply flex-1 py-2 text-sm rounded-md transition-all duration-150 border-none cursor-pointer;
+  }
+
+  .tab.active {
+    @apply bg-white text-notion-dark font-medium shadow-sm;
+  }
+
+  .tab.inactive {
+    @apply bg-transparent text-notion-muted;
+  }
+
+  /* Camera box */
+  .camera-box {
+    @apply bg-notion-hover rounded-xl border border-dashed border-notion-border
+           flex items-center justify-content-center mb-4 overflow-hidden;
+    aspect-ratio: 4/3;
+  }
+
+  /* Progress bar */
+  .progress-bar {
+    @apply flex gap-1 mb-6;
+  }
+
+  .progress-seg {
+    @apply flex-1 h-0.5 rounded-full transition-all duration-300;
+  }
+
+  /* Badge */
+  .badge-face {
+    @apply inline-block px-2 py-0.5 rounded-md text-xs font-medium
+           bg-green-50 text-green-700;
+  }
+
+  .badge-otp {
+    @apply inline-block px-2 py-0.5 rounded-md text-xs font-medium
+           bg-blue-50 text-blue-700;
+  }
+
+  /* Attendance table */
+  .att-table {
+    @apply w-full text-sm border-collapse;
+  }
+
+  .att-table th {
+    @apply text-left px-4 py-3 text-xs font-medium text-notion-muted
+           uppercase tracking-wider border-b border-notion-border bg-notion-sidebar/50;
+  }
+
+  .att-table td {
+    @apply px-4 py-3 border-b border-notion-border/50 text-notion-dark/80;
+  }
+
+  .att-table td:first-child {
+    @apply font-medium text-notion-dark;
+  }
+
+  .att-table tr:last-child td {
+    @apply border-b-0;
+  }
+
+  .att-table tr:hover td {
+    @apply bg-notion-hover/50;
+  }
+
+  /* Filter pill */
+  .filter-pill {
+    @apply px-3 py-1.5 rounded-full text-xs cursor-pointer transition-all duration-150
+           font-medium border;
+  }
+
+  .filter-pill.active {
+    @apply bg-notion-dark text-white border-notion-dark;
+  }
+
+  .filter-pill.inactive {
+    @apply bg-transparent text-notion-muted border-notion-border hover:bg-notion-hover;
+  }
+
+  /* Success icon */
+  .success-icon {
+    @apply w-14 h-14 rounded-full bg-green-50 flex items-center justify-center mx-auto mb-4;
+  }
+
+  /* Grid helpers */
+  .grid-2 {
+    @apply grid grid-cols-2 gap-x-3;
+  }
+
+  .metrics-grid {
+    @apply grid grid-cols-3 gap-3 mb-6;
+  }
+
+  .mono {
+    @apply font-mono text-notion-muted;
+  }
+}
